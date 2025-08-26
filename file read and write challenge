@@ -1,0 +1,29 @@
+ # Part 1: Error Handling Lab
+# Ask the user for a filename and handle errors if it doesn't exist.
+try:
+    source_filename = input("Please enter the name of the file to read (e.g., input.txt): ")
+    
+    # Open the file for reading
+    with open(source_filename, 'r') as infile:
+        content = infile.read()
+        print(f"\nSuccessfully read content from '{source_filename}'.")
+        
+        # Part 2: File Read & Write Challenge
+        # Modify the content (e.g., convert to uppercase)
+        modified_content = content.upper()
+        
+        # Define the new filename
+        destination_filename = "modified_" + source_filename
+        
+        # Write the modified content to a new file
+        with open(destination_filename, 'w') as outfile:
+            outfile.write(modified_content)
+            print(f"Successfully wrote modified content to '{destination_filename}'.")
+
+except FileNotFoundError:
+    print(f"\nError: The file '{source_filename}' does not exist.")
+    print("Please make sure the file is in the same directory as this script.")
+
+except Exception as e:
+    # Handle any other potential exceptions
+    print(f"\nAn unexpected error occurred: {e}")
